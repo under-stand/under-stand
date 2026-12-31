@@ -1,16 +1,35 @@
-## Hi there 👋
+# Hi, I'm `under-stand` 👋
 
-<!--
-**under-stand/under-stand** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**AI Inference Systems · Cross-Silicon GPU Kernels (Triton / CUDA / PTX) · Low-Bit Quantization · Heterogeneous Distributed Serving**
 
-Here are some ideas to get you started:
+I build production inference services (`C++17`, `TensorRT 10`, `vLLM`, `SGLang`), hand-tuned zero-spill GPU kernels across **NVIDIA Blackwell (`sm_120` / `sm_100a`)** and **Ada Lovelace (`sm_89`)**, and deterministic control planes for tool-using agents and multi-branch LLM serving runtimes.
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+---
+
+### Core Engineering Labs (`152 / 152` CI Tests Green · All Released)
+
+| Repository | Latest | Focus & Hardware-Verified Highlights |
+| --- | :---: | --- |
+| **[`polymorphic-kernel-lab`](https://github.com/under-stand/polymorphic-kernel-lab)** | [`v1.3.0`](https://github.com/under-stand/polymorphic-kernel-lab/releases/tag/v1.3.0) | **26 zero-spill OpenAI Triton (`3.2–3.9`) kernel families** (`96/96` tests, `0` spills on `sm_120` & `sm_89`): Blackwell 5th-gen `MXFP4/MXFP8` `block_scale`, `0-ULP` multi-tenant continuous batching (`2,590–2,660 tok/s` `Qwen3.5-9B`), GQA Tensor-Core + Split-K `2KB-INT4` latent decode (`23.42×` / `22.11×`, `24.89×` smaller KV), zero-stall `4.0 GiB` pinned-host `Engram` (`+0.00 µs`), and live 3-node heterogeneous `C12 EPLB` (`3.48×`). |
+| **[`llm-inference-lab`](https://github.com/under-stand/llm-inference-lab)** | [`v0.2.0`](https://github.com/under-stand/llm-inference-lab/releases/tag/v0.2.0) | Reproducible `vLLM` serving sweeps + pure-stdlib (`26/26` tests) `Wide-EP` / topology-aware asymmetric `EPLB` roofline models, heterogeneous `PD` KV wire break-even, and `PivotRL` prefix-cache rollout savings. |
+| **[`tensorrt-optimization-lab`](https://github.com/under-stand/tensorrt-optimization-lab)** | [`v0.2.0`](https://github.com/under-stand/tensorrt-optimization-lab/releases/tag/v0.2.0) | `ONNX / TensorRT 10` FlashAttention (`FMHA`) fusion diagnostics (`154/154` `_gemm_mha_v2`), selective `FP8 E4M3FN` & Blackwell Block-32 `MXFP4` (`H_32 + MSE2`) sensitivity gates (`18/18` tests), and zero-label-flip promotion contracts. |
+| **[`agent-reliability-harness`](https://github.com/under-stand/agent-reliability-harness)** | [`v0.2.0`](https://github.com/under-stand/agent-reliability-harness/releases/tag/v0.2.0) | Zero-dependency deterministic control plane (`12/12` tests): idempotent outbox, `uncertain`-delivery read-only probe reconciliation, contiguous prefix watermarks, and multi-branch `(lease_id, snapshot_epoch)` KV promotion sagas. |
+
+---
+
+### Selected Upstream Open-Source Contributions
+
+- **Merged**
+  - [`tile-ai/tilelang#5498`](https://github.com/tile-ai/tilelang/pull/5498) — *[BugFix][CUDA] Keep SM100 cluster-barrier TMA loads off the 1D bulk path* (merged into `main` on 2026-12-31).
+- **Maintainer-Approved (awaiting Heavy CI)**
+  - [`kvcache-ai/Mooncake#7051`](https://github.com/kvcache-ai/Mooncake/pull/7051) — *[TransferEngine] Keep the restored auto GID for existing peers* (RoCEv2 transient GID recovery + `rdma_gid_probe.h`).
+- **Active Open PRs (reproduction + regression tests attached)**
+  - Contributing kernel, quantization, KV-cache lifecycle, and distributed scheduling fixes across [`sgl-project/sglang`](https://github.com/sgl-project/sglang/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`vllm-project/vllm`](https://github.com/vllm-project/vllm/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`flashinfer-ai/flashinfer`](https://github.com/flashinfer-ai/flashinfer/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`LMCache/LMCache`](https://github.com/LMCache/LMCache/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`kvcache-ai/Mooncake`](https://github.com/kvcache-ai/Mooncake/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`tile-ai/tilelang`](https://github.com/tile-ai/tilelang/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), [`verl-project/verl`](https://github.com/verl-project/verl/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen), and [`vllm-project/production-stack`](https://github.com/vllm-project/production-stack/pulls?q=is%3Apr+author%3Aunder-stand+is%3Aopen).
+
+---
+
+### Focus Areas
+
+- **GPU Kernels & Compilers**: OpenAI Triton `3.2–3.9`, CUDA/PTX (`mma.sync`, `block_scale`, TMA / `cluster_barrier`), zero register spills, L2 residency phase transitions.
+- **Serving & Distributed Systems**: `TensorRT 10`, `vLLM V1`, `SGLang`, `FlashInfer`, continuous batching, `CUDA Graph` + `0-ULP` determinism, `Wide-EP` / `EPLB`, `PD Disaggregation`.
+- **Quantization & Verification**: `FP8 E4M3FN`, `OCP MXFP4/MXFP8`, Hadamard/Cauchy-Schwarz conditioning, zero-flip promotion gates.
